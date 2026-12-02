@@ -1,0 +1,23 @@
+.chamada-contato {
+  background: var(--marinho-800);
+  padding-block: clamp(80px, 9vw, 112px);
+}
+
+.chamada-contato__conteudo {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  text-align: center;
+}
+
+.chamada-contato h2 {
+  max-width: 760px;
+}
+
+.chamada-contato .texto-apoio {
+  max-width: 620px;
+}
+
+.chamada-contato .botao {
+  margin-top: 16px;
+}

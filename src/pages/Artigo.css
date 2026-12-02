@@ -1,0 +1,22 @@
+.artigo {
+  display: grid;
+  gap: 24px;
+  max-width: 720px;
+}
+
+.artigo p {
+  font-size: 19px;
+  line-height: 1.7;
+}
+
+.artigo__voltar {
+  margin-top: 24px;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--oceano-500);
+  text-decoration: none;
+}
+
+.artigo__voltar:hover {
+  text-decoration: underline;
+}

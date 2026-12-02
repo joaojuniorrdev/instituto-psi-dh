@@ -1,0 +1,25 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  flex: none;
+}
+
+.logo__cerebro {
+  width: 56px;
+  height: auto;
+}
+
+.logo__letreiro {
+  width: 120px;
+  height: auto;
+}
+
+@media (min-width: 768px) {
+  .logo__cerebro { width: 72px; }
+  .logo__letreiro { width: 150px; }
+}
+
+.logo--grande .logo__cerebro { width: 84px; }
+.logo--grande .logo__letreiro { width: 170px; }

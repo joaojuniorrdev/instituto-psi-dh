@@ -1,0 +1,146 @@
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: var(--branco);
+  border-bottom: 1px solid var(--areia-200);
+}
+
+.cabecalho__barra {
+  height: var(--altura-cabecalho);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+/* ---------- Celular: menu que abre e fecha ---------- */
+.cabecalho__botao-menu {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid var(--areia-200);
+  background: var(--branco);
+  cursor: pointer;
+}
+
+.cabecalho__icone-menu,
+.cabecalho__icone-menu::before,
+.cabecalho__icone-menu::after {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--marinho-900);
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.cabecalho__icone-menu {
+  position: relative;
+}
+
+.cabecalho__icone-menu::before,
+.cabecalho__icone-menu::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+
+.cabecalho__icone-menu::before { top: -7px; }
+.cabecalho__icone-menu::after { top: 7px; }
+
+.cabecalho__botao-menu[aria-expanded='true'] .cabecalho__icone-menu {
+  background: transparent;
+}
+.cabecalho__botao-menu[aria-expanded='true'] .cabecalho__icone-menu::before {
+  transform: translateY(7px) rotate(45deg);
+}
+.cabecalho__botao-menu[aria-expanded='true'] .cabecalho__icone-menu::after {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.cabecalho__nav {
+  display: none;
+  position: absolute;
+  top: var(--altura-cabecalho);
+  left: 0;
+  right: 0;
+  padding: 16px var(--respiro-lateral) 32px;
+  background: var(--branco);
+  border-bottom: 1px solid var(--areia-200);
+}
+
+.cabecalho__nav--aberto {
+  display: grid;
+  gap: 24px;
+}
+
+.cabecalho__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.cabecalho__link {
+  display: block;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--areia-200);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.2;
+  color: rgb(11 23 51 / 0.72);
+  text-decoration: none;
+}
+
+.cabecalho__link:hover,
+.cabecalho__link--ativo {
+  color: var(--oceano-700);
+}
+
+.cabecalho__link--ativo {
+  font-weight: 600;
+}
+
+.cabecalho__contato {
+  justify-self: start;
+}
+
+/* ---------- Computador: menu sempre visível ---------- */
+@media (min-width: 1100px) {
+  .cabecalho__botao-menu {
+    display: none;
+  }
+
+  .cabecalho__nav {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+    position: static;
+    padding: 0;
+    border: 0;
+    background: none;
+  }
+
+  .cabecalho__lista {
+    display: flex;
+    gap: 32px;
+  }
+
+  .cabecalho__link {
+    position: relative;
+    padding: 10px 0;
+    border: 0;
+    font-size: 16px;
+  }
+
+  .cabecalho__link--ativo::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background: var(--oceano-700);
+  }
+}

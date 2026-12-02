@@ -1,0 +1,62 @@
+.blog {
+  padding-top: 80px;
+}
+
+.blog__conteudo {
+  display: grid;
+  gap: 40px;
+}
+
+.blog__filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.blog__filtro {
+  padding: 9px 18px;
+  border: 1px solid var(--areia-200);
+  background: var(--branco);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--texto-escuro);
+  cursor: pointer;
+}
+
+.blog__filtro:hover {
+  border-color: var(--oceano-500);
+}
+
+.blog__filtro--ativo {
+  background: var(--marinho-900);
+  border-color: var(--marinho-900);
+  color: var(--branco);
+}
+
+.blog__grade {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 640px) {
+  .blog__grade { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1024px) {
+  .blog__grade { grid-template-columns: repeat(3, 1fr); }
+}
+
+.blog__mais {
+  justify-self: center;
+}
+
+.blog__instagram {
+  font-size: 16px;
+  color: var(--texto-suave);
+}
+
+.blog__instagram a {
+  font-weight: 600;
+  color: var(--oceano-500);
+}

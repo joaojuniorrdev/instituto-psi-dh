@@ -1,0 +1,16 @@
+.sobre__registro {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--oceano-500);
+}
+
+.sobre__citacao {
+  margin: 0;
+  padding-left: 20px;
+  border-left: 3px solid var(--dourado-400);
+  font-family: var(--fonte-titulo);
+  font-style: italic;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--areia-100);
+}

@@ -1,0 +1,128 @@
+/* ---------- Barra entre as áreas ---------- */
+.abas-areas {
+  position: sticky;
+  top: var(--altura-cabecalho);
+  z-index: 40;
+  background: var(--branco);
+  border-bottom: 1px solid var(--areia-200);
+}
+
+.abas-areas__lista {
+  display: flex;
+  gap: 12px;
+  margin-block: 0;
+  padding: 16px 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.abas-areas__aba {
+  display: block;
+  padding: 10px 20px;
+  border: 1.5px solid var(--areia-200);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--texto-escuro);
+  text-decoration: none;
+}
+
+.abas-areas__aba:hover {
+  border-color: var(--oceano-500);
+}
+
+.abas-areas__aba--socorros {
+  border-color: var(--vermelho-600);
+  color: var(--vermelho-600);
+}
+
+.abas-areas__aba--ativa {
+  background: var(--marinho-900);
+  border-color: var(--marinho-900);
+  color: var(--branco);
+}
+
+.abas-areas__aba--socorros.abas-areas__aba--ativa {
+  background: var(--vermelho-600);
+  border-color: var(--vermelho-600);
+}
+
+/* Na consultoria a imagem fica à esquerda no computador e embaixo no celular */
+@media (max-width: 959px) {
+  .areas__invertido > .imagem-provisoria {
+    order: 2;
+  }
+}
+
+.areas__lista-dourada {
+  --cor-marcador: var(--dourado-400);
+}
+
+/* ---------- Primeiros socorros: metade vermelha, metade branca ---------- */
+.socorros {
+  display: grid;
+}
+
+.socorros__lado {
+  padding: var(--espaco-secao) var(--respiro-lateral);
+}
+
+.socorros__lado--vermelho {
+  background: var(--vermelho-600);
+}
+
+.socorros__lado--vermelho .sobretitulo {
+  color: rgb(255 255 255 / 0.85);
+}
+
+.socorros__lado--vermelho .texto-apoio {
+  color: rgb(255 255 255 / 0.9);
+}
+
+.socorros__lado--branco {
+  background: var(--branco);
+  align-self: center;
+}
+
+@media (min-width: 960px) {
+  .socorros {
+    grid-template-columns: 1fr 1fr;
+  }
+  /* alinha o texto com a largura do conteúdo do resto do site */
+  .socorros__lado--vermelho {
+    padding-left: max(var(--respiro-lateral), calc(100% - 600px));
+    padding-right: 80px;
+  }
+  .socorros__lado--branco {
+    padding-left: 80px;
+    padding-right: max(var(--respiro-lateral), calc(100% - 600px));
+  }
+}
+
+.socorros__selo {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  background: var(--branco);
+  color: var(--vermelho-600);
+}
+
+.socorros__lista {
+  --cor-marcador: var(--vermelho-600);
+}
+
+.socorros__destaque {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  padding: 20px 24px;
+  background: var(--vermelho-claro);
+  font-size: 16px;
+}
+
+.socorros__destaque strong {
+  color: var(--vermelho-700);
+}

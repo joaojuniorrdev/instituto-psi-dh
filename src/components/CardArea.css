@@ -1,0 +1,46 @@
+.card-area {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 28px;
+  background: var(--branco);
+  border: 1px solid var(--areia-200);
+  color: var(--texto-escuro);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.card-area:hover {
+  border-color: var(--oceano-500);
+}
+
+.card-area__numero {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  color: var(--branco);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.card-area__numero--oceano { background: var(--oceano-700); }
+.card-area__numero--vermelho { background: var(--vermelho-600); }
+.card-area__numero--oceano-claro { background: var(--oceano-500); }
+
+.card-area__resumo {
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--texto-suave);
+}
+
+.card-area__link {
+  margin-top: auto;
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--oceano-500);
+}
+
+.card-area:hover .card-area__link {
+  text-decoration: underline;
+}

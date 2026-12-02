@@ -1,0 +1,41 @@
+.card-post {
+  display: flex;
+  flex-direction: column;
+  background: var(--branco);
+  border: 1px solid var(--areia-200);
+  color: var(--texto-escuro);
+  text-decoration: none;
+  transition: border-color 0.15s;
+}
+
+.card-post:hover {
+  border-color: var(--oceano-500);
+}
+
+.card-post__imagem {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 394 / 220;
+  background: var(--areia-200);
+  color: var(--texto-suave);
+  font-size: 15px;
+}
+
+.card-post__texto {
+  display: grid;
+  gap: 12px;
+  padding: 24px 28px 28px;
+}
+
+.card-post h3 {
+  font-size: 21px;
+}
+
+.card-post:hover h3 {
+  color: var(--oceano-700);
+}
+
+.card-post__meta {
+  font-size: 15px;
+  color: var(--texto-suave);
+}
