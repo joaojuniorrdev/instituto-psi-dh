@@ -1,32 +1,54 @@
 .card-area {
+  --cor-area: var(--oceano-700);
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 32px 28px;
   background: var(--branco);
-  border: 1px solid var(--areia-200);
+  border-top: 6px solid var(--cor-area);
   color: var(--texto-escuro);
   text-decoration: none;
-  transition: border-color 0.15s;
+  box-shadow: 0 1px 2px rgb(3 26 64 / 0.06);
+  transition: box-shadow 0.25s, transform 0.25s;
 }
 
+.card-area--oceano { --cor-area: var(--oceano-700); }
+.card-area--vermelho { --cor-area: var(--vermelho-600); }
+.card-area--oceano-claro { --cor-area: var(--oceano-500); }
+
 .card-area:hover {
-  border-color: var(--oceano-500);
+  box-shadow: 0 18px 40px -18px rgb(3 26 64 / 0.35);
+  transform: translateY(-4px);
+}
+
+.card-area__foto {
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+
+.card-area__foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.card-area:hover .card-area__foto img {
+  transform: scale(1.05);
+}
+
+.card-area__corpo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px 24px 28px;
 }
 
 .card-area__numero {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  color: var(--branco);
+  font-size: 14px;
   font-weight: 600;
-  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--cor-area);
 }
-
-.card-area__numero--oceano { background: var(--oceano-700); }
-.card-area__numero--vermelho { background: var(--vermelho-600); }
-.card-area__numero--oceano-claro { background: var(--oceano-500); }
 
 .card-area__resumo {
   font-size: 16px;
@@ -36,6 +58,7 @@
 
 .card-area__link {
   margin-top: auto;
+  padding-top: 8px;
   font-size: 16px;
   font-weight: 600;
   color: var(--oceano-500);
@@ -43,4 +66,15 @@
 
 .card-area:hover .card-area__link {
   text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-area,
+  .card-area__foto img {
+    transition: none;
+  }
+  .card-area:hover,
+  .card-area:hover .card-area__foto img {
+    transform: none;
+  }
 }

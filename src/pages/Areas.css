@@ -1,54 +1,14 @@
-/* ---------- Barra entre as áreas ---------- */
-.abas-areas {
-  position: sticky;
-  top: var(--altura-cabecalho);
-  z-index: 40;
-  background: var(--branco);
-  border-bottom: 1px solid var(--areia-200);
-}
-
-.abas-areas__lista {
-  display: flex;
-  gap: 12px;
-  margin-block: 0;
-  padding: 16px 0;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.abas-areas__aba {
-  display: block;
-  padding: 10px 20px;
-  border: 1.5px solid var(--areia-200);
-  font-size: 16px;
-  font-weight: 500;
-  line-height: 1.2;
-  white-space: nowrap;
-  color: var(--texto-escuro);
-  text-decoration: none;
-}
-
-.abas-areas__aba:hover {
-  border-color: var(--oceano-500);
-}
-
-.abas-areas__aba--socorros {
+/* A barra de abas vem de global.css (.barra-abas); aqui só a cor da aba de primeiros socorros */
+.barra-abas__aba--socorros {
   border-color: var(--vermelho-600);
   color: var(--vermelho-600);
 }
 
-.abas-areas__aba--ativa {
-  background: var(--marinho-900);
-  border-color: var(--marinho-900);
-  color: var(--branco);
-}
-
-.abas-areas__aba--socorros.abas-areas__aba--ativa {
+.barra-abas__aba--socorros.barra-abas__aba--ativa {
   background: var(--vermelho-600);
   border-color: var(--vermelho-600);
+  color: var(--branco);
 }
-
 /* Na consultoria a imagem fica à esquerda no computador e embaixo no celular */
 @media (max-width: 959px) {
   .areas__invertido > .imagem-provisoria {
@@ -58,6 +18,79 @@
 
 .areas__lista-dourada {
   --cor-marcador: var(--dourado-400);
+}
+
+.areas__foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 460;
+  object-fit: cover;
+}
+
+/* ---------- Faixa de fotos abaixo da área ---------- */
+.secao-fotos {
+  padding-block: 0 var(--espaco-secao);
+}
+
+.socorros__fotos {
+  background: var(--branco);
+  padding-top: 48px;
+}
+
+.mergulho__fotos {
+  background: var(--oceano-700);
+}
+
+.galeria {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .galeria { grid-template-columns: repeat(3, 1fr); }
+  .galeria--duas { grid-template-columns: repeat(2, 1fr); }
+}
+
+.galeria__item {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+}
+
+.galeria__item img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.galeria__item:hover img {
+  transform: scale(1.04);
+}
+
+/* Legenda sobre a foto, com um degradê para ficar legível */
+.galeria__item figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 40px 20px 16px;
+  background: linear-gradient(180deg, rgb(3 26 64 / 0) 0%, rgb(3 26 64 / 0.85) 100%);
+  color: var(--branco);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.socorros__fotos .galeria__item {
+  border-bottom: 4px solid var(--vermelho-600);
+}
+
+.mergulho__fotos .galeria__item {
+  border-bottom: 4px solid var(--dourado-400);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galeria__item img { transition: none; }
+  .galeria__item:hover img { transform: none; }
 }
 
 /* ---------- Primeiros socorros: metade vermelha, metade branca ---------- */

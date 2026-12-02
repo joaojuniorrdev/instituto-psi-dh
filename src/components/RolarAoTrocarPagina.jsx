@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 
 // Ao trocar de página, volta ao topo.
-// Se o endereço tiver #ancora (ex.: /areas-de-atuacao#mergulho), rola até ela.
+// Se o endereço tiver #ancora (ex.: /contato#formulario), rola até ela.
 export default function RolarAoTrocarPagina() {
   const { pathname, hash } = useLocation()
 

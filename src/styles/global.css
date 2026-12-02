@@ -294,3 +294,98 @@ p {
 .pular-conteudo:focus {
   top: 16px;
 }
+
+/* ---------- Barra de abas (Áreas de atuação e Sobre) ---------- */
+/* Fica presa logo abaixo do cabeçalho ao rolar */
+.barra-abas {
+  position: sticky;
+  top: var(--altura-cabecalho);
+  z-index: 40;
+  background: var(--branco);
+  border-bottom: 1px solid var(--areia-200);
+}
+
+.barra-abas__lista {
+  display: flex;
+  gap: 12px;
+  margin-block: 0;
+  padding: 16px 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.barra-abas__aba {
+  display: block;
+  padding: 10px 20px;
+  border: 1.5px solid var(--areia-200);
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--texto-escuro);
+  text-decoration: none;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.barra-abas__aba:hover {
+  border-color: var(--oceano-500);
+}
+
+.barra-abas__aba--ativa {
+  background: var(--marinho-900);
+  border-color: var(--marinho-900);
+  color: var(--branco);
+}
+
+/* Conteúdo de uma aba: entra suavemente a cada troca */
+.painel-aba {
+  animation: entrada-pagina 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Transição entre páginas ---------- */
+.transicao-pagina {
+  animation: entrada-pagina 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes entrada-pagina {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Textos aparecem em sequência: trilha e sobretítulo → títulos → parágrafos e listas */
+.transicao-pagina :is(.titulo-pagina__trilha, .sobretitulo, h1, h2, h3, h4, p, li, blockquote, figcaption, dt, dd) {
+  animation: surgir-texto 0.6s ease-out both;
+  animation-delay: 0.3s;
+}
+
+.transicao-pagina :is(.titulo-pagina__trilha, .sobretitulo) {
+  animation-delay: 0.1s;
+}
+
+.transicao-pagina :is(h1, h2) {
+  animation-delay: 0.2s;
+}
+
+@keyframes surgir-texto {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .transicao-pagina,
+  .transicao-pagina *,
+  .painel-aba {
+    animation: none !important;
+  }
+}

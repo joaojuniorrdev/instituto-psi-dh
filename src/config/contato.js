@@ -14,11 +14,11 @@ export const CONTATO = {
   email: 'contato@institutopsidh.com.br',
   instagram: 'institutopsidh', // sem o @
 
-  // Link da landing page de agendamento (a página dos anúncios)
-  paginaAgendamento: 'https://link-da-landing-page.com.br',
+  // Landing page de atendimento psicológico da Kelly
+  paginaAgendamento: 'https://kellyferreirapsicologa.com.br/',
 
   atendimento: 'Cidade – UF  ·  presencial e online',
-  crp: 'CRP 00/00000',
+  crp: 'CRP 05/80468',
 }
 
 export function linkWhatsapp(mensagem = CONTATO.mensagemWhatsapp) {

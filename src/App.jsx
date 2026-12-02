@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom'
+import { Routes, Route, useLocation } from 'react-router-dom'
 
 import Cabecalho from './components/Cabecalho.jsx'
 import Rodape from './components/Rodape.jsx'
@@ -15,6 +15,8 @@ import Contato from './pages/Contato.jsx'
 import NaoEncontrada from './pages/NaoEncontrada.jsx'
 
 export default function App() {
+  const { pathname } = useLocation()
+
   return (
     <>
       <a className="pular-conteudo" href="#conteudo-principal">
@@ -24,16 +26,19 @@ export default function App() {
       <Cabecalho />
 
       <main id="conteudo-principal">
-        <Routes>
-          <Route path="/" element={<Inicio />} />
-          <Route path="/sobre" element={<Sobre />} />
-          <Route path="/areas-de-atuacao" element={<Areas />} />
-          <Route path="/para-empresas" element={<Empresas />} />
-          <Route path="/blog" element={<Blog />} />
-          <Route path="/blog/:slug" element={<Artigo />} />
-          <Route path="/contato" element={<Contato />} />
-          <Route path="*" element={<NaoEncontrada />} />
-        </Routes>
+        {/* A key faz a animação de entrada rodar a cada troca de página */}
+        <div key={pathname} className="transicao-pagina">
+          <Routes>
+            <Route path="/" element={<Inicio />} />
+            <Route path="/sobre" element={<Sobre />} />
+            <Route path="/areas-de-atuacao" element={<Areas />} />
+            <Route path="/para-empresas" element={<Empresas />} />
+            <Route path="/blog" element={<Blog />} />
+            <Route path="/blog/:slug" element={<Artigo />} />
+            <Route path="/contato" element={<Contato />} />
+            <Route path="*" element={<NaoEncontrada />} />
+          </Routes>
+        </div>
       </main>
 
       <Rodape />

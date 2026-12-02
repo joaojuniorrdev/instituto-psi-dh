@@ -35,7 +35,7 @@ export default function Rodape() {
             <ul>
               {AREAS.map((area) => (
                 <li key={area.id}>
-                  <Link to={`/areas-de-atuacao#${area.id}`}>{area.titulo}</Link>
+                  <Link to={`/areas-de-atuacao?area=${area.id}`}>{area.titulo}</Link>
                 </li>
               ))}
             </ul>

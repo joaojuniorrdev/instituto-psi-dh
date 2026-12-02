@@ -14,3 +14,303 @@
   line-height: 1.4;
   color: var(--areia-100);
 }
+
+.sobre__foto {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 520 / 460;
+  object-fit: cover;
+}
+
+/* ---------- Quem conduz ---------- */
+.sobre__retrato {
+  position: relative;
+  margin: 0 24px 24px 0;
+  max-width: 460px;
+  justify-self: center;
+}
+
+/* Bloco dourado atrás do retrato */
+.sobre__retrato::before {
+  content: '';
+  position: absolute;
+  inset: 24px -24px -24px 24px;
+  background: var(--areia-200);
+  border-top: 6px solid var(--dourado-400);
+}
+
+.sobre__retrato img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+
+.sobre__formacao {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .sobre__formacao { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1000px) {
+  .sobre__formacao { grid-template-columns: repeat(3, 1fr); }
+}
+
+.sobre__formacao-item {
+  display: grid;
+  gap: 4px;
+  padding: 24px;
+  border-left: 4px solid var(--oceano-500);
+  background: var(--branco);
+}
+
+.sobre__formacao-item h3 {
+  font-size: 20px;
+}
+
+.sobre__formacao-item p {
+  font-size: 16px;
+  color: var(--texto-suave);
+}
+
+.sobre__lema {
+  display: grid;
+  gap: 12px;
+  max-width: 760px;
+  margin: 64px auto 0;
+  text-align: center;
+}
+
+.sobre__lema-titulo {
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: clamp(32px, 4vw, 48px);
+  line-height: 1.1;
+  color: var(--marinho-900);
+}
+
+.sobre__lema p:not(.sobre__lema-titulo) {
+  color: var(--texto-suave);
+}
+
+.sobre__lema footer {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dourado-400);
+}
+
+/* Faixa que leva à landing page de atendimento */
+.sobre__atendimento {
+  background: var(--marinho-900);
+  border-top: 10px solid var(--dourado-400);
+  padding-block: clamp(64px, 8vw, 96px);
+}
+
+.sobre__atendimento-grade {
+  display: grid;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 800px) {
+  .sobre__atendimento-grade {
+    grid-template-columns: 280px 1fr;
+    gap: 72px;
+  }
+}
+
+.sobre__atendimento-foto {
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: 50% 15%;
+  justify-self: center;
+}
+
+/* ---------- Nossa história: linha do tempo com rolagem ---------- */
+/* As variáveis --foco, --desvio-ano e --desvio-texto vêm do JavaScript (useLinhaDoTempo) */
+.linha-tempo {
+  --largura-ponto: 32px;
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Linha de fundo (apagada) e parte dourada (acesa) */
+.linha-tempo::before,
+.linha-tempo__progresso {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--largura-ponto) / 2 - 1.5px);
+  width: 3px;
+}
+
+.linha-tempo::before {
+  background: var(--areia-200);
+}
+
+.linha-tempo__progresso {
+  display: block;
+  background: linear-gradient(180deg, var(--dourado-400), #c99a5b);
+  box-shadow: 0 0 12px rgb(217 178 124 / 0.7);
+  transform: scaleY(0);
+  transform-origin: top;
+}
+
+/* Cada etapa ocupa boa parte da tela, com o texto centralizado na altura */
+.linha-tempo__marco {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--largura-ponto) 1fr;
+  grid-template-areas:
+    'ponto quando'
+    'ponto texto';
+  column-gap: 24px;
+  row-gap: 8px;
+  align-content: center;
+  min-height: 36vh;
+  padding-block: 32px;
+}
+
+.linha-tempo__quando {
+  grid-area: quando;
+  font-family: var(--fonte-titulo);
+  font-weight: 300;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1;
+  color: var(--oceano-500);
+  opacity: calc(0.2 + 0.8 * var(--foco, 1));
+  transform: translateY(var(--desvio-ano, 0));
+  will-change: transform, opacity;
+}
+
+.linha-tempo__texto {
+  grid-area: texto;
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  opacity: calc(0.25 + 0.75 * var(--foco, 1));
+  transform: translateY(var(--desvio-texto, 0));
+  will-change: transform, opacity;
+}
+
+/* Ponto da etapa: apagado até a linha chegar nele */
+.linha-tempo__ponto {
+  grid-area: ponto;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  z-index: 1;
+  width: 20px;
+  height: 20px;
+  border: 3px solid var(--areia-200);
+  border-radius: 50%;
+  background: var(--areia-100);
+  transition: border-color 0.4s, background-color 0.4s, box-shadow 0.4s, transform 0.4s;
+}
+
+.linha-tempo__marco--aceso .linha-tempo__ponto {
+  border-color: var(--dourado-400);
+  background: var(--dourado-400);
+  box-shadow: 0 0 0 6px rgb(217 178 124 / 0.25), 0 0 18px rgb(217 178 124 / 0.8);
+  transform: scale(1.15);
+}
+
+/* Computador: linha no centro, ano à esquerda e texto à direita */
+@media (min-width: 860px) {
+  .linha-tempo::before,
+  .linha-tempo__progresso {
+    left: calc(50% - 1.5px);
+  }
+
+  .linha-tempo__marco {
+    grid-template-columns: 1fr var(--largura-ponto) 1fr;
+    grid-template-areas: 'quando ponto texto';
+    column-gap: 48px;
+    align-items: center;
+    min-height: 42vh;
+  }
+
+  .linha-tempo__quando {
+    justify-self: end;
+    text-align: right;
+    font-size: clamp(40px, 5vw, 64px);
+  }
+}
+
+/* Cabeçalho da aba centralizado, acompanhando a linha */
+.historia__cabecalho {
+  margin-inline: auto;
+  text-align: center;
+  justify-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .linha-tempo__ponto {
+    transition: none;
+  }
+}
+
+/* ---------- Missão, visão e propósito ---------- */
+.sobre__pilares {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .sobre__pilares { grid-template-columns: repeat(3, 1fr); }
+}
+
+.sobre__pilar {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 32px 28px;
+  border-top: 6px solid var(--dourado-400);
+  background: var(--areia-100);
+}
+
+/* ---------- Valores ---------- */
+.sobre__valores {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .sobre__valores { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1100px) {
+  .sobre__valores { grid-template-columns: repeat(4, 1fr); }
+}
+
+.sobre__valor {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 28px 24px;
+  background: var(--branco);
+}
+
+.sobre__valor-numero {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--dourado-400);
+}
+
