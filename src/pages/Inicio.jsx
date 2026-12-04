@@ -1,33 +1,53 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import ChamadaContato from '../components/ChamadaContato.jsx'
 import CardArea from '../components/CardArea.jsx'
 import useTituloPagina from '../components/useTituloPagina.js'
+import useParallaxPonteiro from '../components/useParallaxPonteiro.js'
 import { AREAS } from '../data/areas.js'
 import { ETAPAS_TRAJETORIA } from '../data/sobre.js'
 import { linkWhatsapp } from '../config/contato.js'
 import fotoQuadro from '../assets/fotos/servico-quadro.jpg'
 import fotoTreinamento from '../assets/fotos/socorros-adultos.jpg'
 import fotoPrancheta from '../assets/fotos/servico-prancheta.jpg'
+import fotoConsultoria from '../assets/fotos/consultoria.jpg'
 import './Inicio.css'
 
 const PUBLICOS = ['Escolas', 'Empresas', 'Pessoas']
 
 export default function Inicio() {
   useTituloPagina()
+  const heroRef = useRef(null)
+  useParallaxPonteiro(heroRef)
 
   return (
     <>
-      {/* ---------- Abertura: texto à esquerda e mosaico de fotos de trabalho ---------- */}
-      <section className="inicio-hero">
+      {/* ---------- Abertura com profundidade ----------
+          De trás para a frente: foto de ambiente desfocada, brilho, moldura, foto
+          principal (palestra), foto de treinamento e foto de consultoria.
+          Cada camada tem uma --profundidade: quanto maior, mais ela se move com o
+          mouse e com a rolagem. */}
+      <section className="inicio-hero escuro" ref={heroRef} aria-labelledby="hero-titulo">
+        <div className="inicio-hero__fundo" aria-hidden="true">
+          <img
+            className="inicio-hero__ambiente"
+            src={fotoPrancheta}
+            alt=""
+            width="1280"
+            height="852"
+          />
+          <span className="inicio-hero__brilho" />
+        </div>
+
         <div className="conteudo inicio-hero__grade">
           <div className="inicio-hero__conteudo">
-            <span className="sobretitulo">
-              Psicologia · Primeiros socorros · Consultoria · Mergulho
-            </span>
-            <h1>Cuidar da mente e preparar pessoas para agir quando mais importa.</h1>
+            <span className="sobretitulo inicio-hero__sobretitulo">Instituto PSI&amp;DH</span>
+            <h1 id="hero-titulo">
+              Cuidar da mente e <em>preparar pessoas</em> para agir quando mais importa.
+            </h1>
             <p className="inicio-hero__apoio">
-              O Instituto PSI&amp;DH oferece treinamentos de primeiros socorros, consultoria em
-              desenvolvimento humano e atendimento psicológico para escolas, empresas e pessoas.
+              Treinamentos de primeiros socorros, consultoria em desenvolvimento humano e
+              atendimento psicológico para escolas, empresas e pessoas.
             </p>
             <div className="inicio-hero__acoes">
               <a
@@ -38,7 +58,7 @@ export default function Inicio() {
               >
                 Fale com o instituto
               </a>
-              <Link className="botao botao--contorno-escuro" to="/areas-de-atuacao">
+              <Link className="botao botao--contorno" to="/areas-de-atuacao">
                 Conhecer as áreas
               </Link>
             </div>
@@ -49,31 +69,63 @@ export default function Inicio() {
             </ul>
           </div>
 
-          <div className="inicio-hero__mosaico">
-            <img
-              className="inicio-hero__foto inicio-hero__foto--alta"
-              src={fotoQuadro}
-              alt="Profissional em pé escrevendo em um quadro branco"
-              width="1024"
-              height="683"
-              fetchPriority="high"
-            />
-            <img
-              className="inicio-hero__foto"
-              src={fotoTreinamento}
-              alt="Instrutora orientando um participante em treinamento de reanimação"
-              width="1024"
-              height="681"
-            />
-            <img
-              className="inicio-hero__foto"
-              src={fotoPrancheta}
-              alt="Mãos preenchendo uma lista de verificação em uma prancheta"
-              width="1280"
-              height="852"
-            />
+          <div className="inicio-hero__palco">
+            <div
+              className="inicio-hero__camada inicio-hero__camada--moldura"
+              style={{ '--profundidade': 0.35 }}
+              aria-hidden="true"
+            >
+              <span className="inicio-hero__moldura" />
+            </div>
+
+            <div
+              className="inicio-hero__camada inicio-hero__camada--principal"
+              style={{ '--profundidade': 0.6 }}
+            >
+              <div className="inicio-hero__quadro">
+                <img
+                  src={fotoQuadro}
+                  alt="Profissional em pé escrevendo em um quadro branco"
+                  width="1024"
+                  height="683"
+                  fetchPriority="high"
+                />
+              </div>
+            </div>
+
+            <div
+              className="inicio-hero__camada inicio-hero__camada--secundaria"
+              style={{ '--profundidade': 1 }}
+            >
+              <div className="inicio-hero__quadro">
+                <img
+                  src={fotoTreinamento}
+                  alt="Instrutora orientando um participante em treinamento de reanimação"
+                  width="1024"
+                  height="681"
+                />
+              </div>
+            </div>
+
+            <div
+              className="inicio-hero__camada inicio-hero__camada--frente"
+              style={{ '--profundidade': 1.4 }}
+            >
+              <div className="inicio-hero__quadro">
+                <img
+                  src={fotoConsultoria}
+                  alt="Reunião de consultoria com anotações em um caderno"
+                  width="960"
+                  height="643"
+                />
+              </div>
+            </div>
           </div>
         </div>
+
+        <span className="inicio-hero__rolar" aria-hidden="true">
+          Role para conhecer
+        </span>
       </section>
 
       {/* ---------- Faixa de destaque ---------- */}

@@ -29,6 +29,8 @@
   /* Tipografia */
   --fonte-titulo: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --fonte-texto: 'Source Sans 3', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  /* Itálico com serifa, só para palavras de destaque */
+  --fonte-destaque: 'IBM Plex Serif', Georgia, serif;
 
   /* Medidas */
   --largura-conteudo: 1200px;
