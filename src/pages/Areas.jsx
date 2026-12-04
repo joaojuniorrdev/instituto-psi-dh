@@ -12,10 +12,16 @@ import fotoSalvamento from '../assets/fotos/mergulho-salvamento.jpg'
 import './Areas.css'
 
 // Abas da página. O endereço guarda a área aberta: /areas-de-atuacao?area=mergulho
+// Primeiros socorros em vermelho e mergulho em azul, também na barra de abas
+const CLASSE_ABA = {
+  'primeiros-socorros': 'barra-abas__aba--socorros',
+  mergulho: 'barra-abas__aba--mergulho',
+}
+
 const ABAS = AREAS.map((area) => ({
   id: area.id,
   rotulo: area.titulo,
-  classe: area.id === 'primeiros-socorros' ? 'barra-abas__aba--socorros' : undefined,
+  classe: CLASSE_ABA[area.id],
 }))
 
 export default function Areas() {
@@ -144,7 +150,7 @@ function PrimeirosSocorros() {
 /* ---------- 03 — Consultoria Empresarial ---------- */
 function Consultoria() {
   return (
-    <section className="secao fundo-areia" aria-labelledby="consultoria-titulo">
+    <section className="secao fundo-neutro" aria-labelledby="consultoria-titulo">
       <div className="conteudo duas-colunas areas__invertido">
         <div className="imagem-provisoria">Foto: palestra em empresa</div>
         <div className="pilha">
@@ -182,15 +188,15 @@ const FOTOS_MERGULHO = [
 function Mergulho() {
   return (
     <>
-      <section className="secao fundo-oceano escuro" aria-labelledby="mergulho-titulo">
+      <section className="secao fundo-azul escuro mergulho" aria-labelledby="mergulho-titulo">
         <div className="conteudo duas-colunas">
           <div className="pilha">
             <span className="sobretitulo">04 · Mergulho</span>
-            <h2 id="mergulho-titulo">Onde tudo começou: segurança e confiança na água</h2>
+            <h2 id="mergulho-titulo">Segurança e confiança na água</h2>
             <p className="texto-apoio">
               Texto da Kelly sobre as atividades de mergulho oferecidas pelo instituto.
             </p>
-            <ul className="lista-marcadores areas__lista-dourada">
+            <ul className="lista-marcadores mergulho__lista">
               <li>Vivências e batismo de mergulho</li>
               <li>Segurança e prevenção na água</li>
               <li>Autocontrole e gestão do medo</li>

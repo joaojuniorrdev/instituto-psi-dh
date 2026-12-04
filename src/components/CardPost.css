@@ -2,21 +2,21 @@
   display: flex;
   flex-direction: column;
   background: var(--branco);
-  border: 1px solid var(--areia-200);
+  border: 1px solid var(--neutro-200);
   color: var(--texto-escuro);
   text-decoration: none;
   transition: border-color 0.15s;
 }
 
 .card-post:hover {
-  border-color: var(--oceano-500);
+  border-color: var(--azul-500);
 }
 
 .card-post__imagem {
   display: grid;
   place-items: center;
   aspect-ratio: 394 / 220;
-  background: var(--areia-200);
+  background: var(--neutro-200);
   color: var(--texto-suave);
   font-size: 15px;
 }
@@ -32,7 +32,7 @@
 }
 
 .card-post:hover h3 {
-  color: var(--oceano-700);
+  color: var(--verde-700);
 }
 
 .card-post__meta {

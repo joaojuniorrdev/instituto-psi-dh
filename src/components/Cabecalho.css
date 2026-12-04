@@ -3,7 +3,7 @@
   top: 0;
   z-index: 50;
   background: var(--branco);
-  border-bottom: 1px solid var(--areia-200);
+  border-bottom: 1px solid var(--neutro-200);
 }
 
 .cabecalho__barra {
@@ -21,7 +21,7 @@
   width: 48px;
   height: 48px;
   padding: 0;
-  border: 1px solid var(--areia-200);
+  border: 1px solid var(--neutro-200);
   background: var(--branco);
   cursor: pointer;
 }
@@ -32,7 +32,7 @@
   display: block;
   width: 22px;
   height: 2px;
-  background: var(--marinho-900);
+  background: var(--grafite-900);
   transition: transform 0.2s, opacity 0.2s;
 }
 
@@ -68,7 +68,7 @@
   right: 0;
   padding: 16px var(--respiro-lateral) 32px;
   background: var(--branco);
-  border-bottom: 1px solid var(--areia-200);
+  border-bottom: 1px solid var(--neutro-200);
 }
 
 .cabecalho__nav--aberto {
@@ -85,17 +85,17 @@
 .cabecalho__link {
   display: block;
   padding: 14px 0;
-  border-bottom: 1px solid var(--areia-200);
+  border-bottom: 1px solid var(--neutro-200);
   font-size: 18px;
   font-weight: 500;
   line-height: 1.2;
-  color: rgb(11 23 51 / 0.72);
+  color: rgb(21 25 28 / 0.72);
   text-decoration: none;
 }
 
 .cabecalho__link:hover,
 .cabecalho__link--ativo {
-  color: var(--oceano-700);
+  color: var(--verde-700);
 }
 
 .cabecalho__link--ativo {
@@ -141,6 +141,6 @@
     right: 0;
     bottom: 0;
     height: 2px;
-    background: var(--oceano-700);
+    background: var(--verde-700);
   }
 }

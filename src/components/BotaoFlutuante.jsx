@@ -9,10 +9,10 @@ export default function BotaoFlutuante() {
       href={linkWhatsapp()}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Fale com a Kelly pelo WhatsApp (abre em nova aba)"
+      aria-label="Fale conosco pelo WhatsApp (abre em nova aba)"
     >
       <span className="botao-flutuante__marca" aria-hidden="true" />
-      Fale com a Kelly
+      Fale conosco
     </a>
   )
 }

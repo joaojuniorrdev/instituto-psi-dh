@@ -25,7 +25,7 @@
   display: grid;
   gap: 6px;
   padding: 20px 0;
-  border-bottom: 1px solid var(--areia-200);
+  border-bottom: 1px solid var(--neutro-200);
 }
 
 .contato__canal dd {
@@ -41,7 +41,7 @@
 }
 
 .contato__canal a:hover {
-  color: var(--oceano-700);
+  color: var(--verde-700);
   text-decoration: underline;
 }
 
@@ -58,9 +58,9 @@
 }
 
 .contato__caixa--escura {
-  background: var(--marinho-900);
+  background: var(--grafite-900);
 }
 
 .contato__caixa--clara {
-  background: var(--areia-100);
+  background: var(--neutro-100);
 }

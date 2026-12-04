@@ -35,7 +35,7 @@
   padding-top: 4px;
   font-size: 16px;
   font-weight: 600;
-  color: var(--dourado-400);
+  color: var(--verde-500);
 }
 
 .empresas__solucao-titulo {
@@ -64,7 +64,7 @@
   align-content: start;
   padding: 32px 32px 36px;
   background: var(--branco);
-  border: 1px solid var(--areia-200);
+  border: 1px solid var(--neutro-200);
 }
 
 .empresas__etapa-numero {
@@ -72,8 +72,8 @@
   place-items: center;
   width: 48px;
   height: 48px;
-  background: var(--marinho-900);
-  color: var(--dourado-400);
+  background: var(--grafite-900);
+  color: var(--verde-500);
   font-weight: 600;
   font-size: 16px;
 }

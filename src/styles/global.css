@@ -4,20 +4,26 @@
    ============================================================ */
 
 :root {
-  /* Paleta (alinhada aos azuis do logo) */
-  --marinho-900: #031a40;
-  --marinho-800: #0a2a5c;
-  --oceano-700: #113770;
-  --oceano-500: #225490;
-  --areia-100: #f5efe7;
-  --areia-200: #e9dfd2;
-  --texto-escuro: #0b1733;
-  --texto-suave: #56627a;
+  /* Paleta: base neutra (branco, cinzas e grafite), verde escuro como cor da marca,
+     vermelho para primeiros socorros e azul para o mergulho (no resto, só como detalhe). */
+  --grafite-900: #141618;
+  --grafite-800: #22272b;
+  --verde-700: #1d4a39;
+  --verde-600: #2a6249;
+  --verde-500: #357a56;
+  --verde-300: #a9d4bb;
+  --verde-claro: #e7f1eb;
+  --azul-700: #113770;
+  --azul-500: #225490;
+  --azul-300: #9cc3ee;
+  --neutro-100: #f4f4f1;
+  --neutro-200: #e2e3de;
+  --texto-escuro: #16191c;
+  --texto-suave: #5b6168;
   --branco: #ffffff;
   --vermelho-600: #c8102e;
   --vermelho-700: #9e0b23;
   --vermelho-claro: #fbe7ea;
-  --dourado-400: #d9b27c;
   --whatsapp: #25d366;
 
   /* Tipografia */
@@ -100,7 +106,7 @@ p {
 }
 
 :focus-visible {
-  outline: 3px solid var(--dourado-400);
+  outline: 3px solid var(--verde-500);
   outline-offset: 3px;
 }
 
@@ -120,10 +126,11 @@ p {
 }
 
 .fundo-branco { background: var(--branco); }
-.fundo-areia { background: var(--areia-100); }
-.fundo-marinho { background: var(--marinho-900); }
-.fundo-marinho-claro { background: var(--marinho-800); }
-.fundo-oceano { background: var(--oceano-700); }
+.fundo-neutro { background: var(--neutro-100); }
+.fundo-escuro { background: var(--grafite-900); }
+.fundo-grafite { background: var(--grafite-800); }
+.fundo-verde { background: var(--verde-700); }
+.fundo-azul { background: var(--azul-700); }
 
 /* Seções escuras: texto branco */
 .escuro {
@@ -133,7 +140,7 @@ p {
   color: rgb(255 255 255 / 0.8);
 }
 .escuro .sobretitulo {
-  color: var(--dourado-400);
+  color: var(--verde-300);
 }
 
 .duas-colunas {
@@ -158,7 +165,7 @@ p {
   line-height: 1.4;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--oceano-500);
+  color: var(--azul-500);
 }
 
 .texto-apoio {
@@ -202,19 +209,26 @@ p {
 }
 
 .botao--primario {
-  background: var(--dourado-400);
-  color: var(--marinho-900);
+  background: var(--verde-600);
+  color: var(--branco);
 }
 .botao--primario:hover {
-  background: #e6c697;
+  background: var(--verde-700);
+}
+/* Em fundo escuro o botão principal fica um tom mais claro para destacar */
+.escuro .botao--primario {
+  background: var(--verde-500);
+}
+.escuro .botao--primario:hover {
+  background: var(--verde-600);
 }
 
 .botao--escuro {
-  background: var(--marinho-900);
+  background: var(--grafite-900);
   color: var(--branco);
 }
 .botao--escuro:hover {
-  background: var(--oceano-700);
+  background: var(--verde-700);
 }
 
 .botao--contorno {
@@ -224,7 +238,18 @@ p {
 }
 .botao--contorno:hover {
   background: var(--branco);
-  color: var(--marinho-900);
+  color: var(--grafite-900);
+}
+
+/* Contorno escuro, para fundos claros */
+.botao--contorno-escuro {
+  background: transparent;
+  color: var(--grafite-900);
+  border-color: var(--grafite-900);
+}
+.botao--contorno-escuro:hover {
+  background: var(--grafite-900);
+  color: var(--branco);
 }
 
 /* ---------- Lista com marcadores quadrados ---------- */
@@ -247,7 +272,7 @@ p {
   flex: none;
   width: 8px;
   height: 8px;
-  background: var(--cor-marcador, var(--oceano-500));
+  background: var(--cor-marcador, var(--azul-500));
 }
 
 /* ---------- Imagem provisória (trocar pela foto real) ---------- */
@@ -257,14 +282,14 @@ p {
   aspect-ratio: 520 / 460;
   width: 100%;
   padding: 24px;
-  background: var(--areia-200);
+  background: var(--neutro-200);
   color: var(--texto-suave);
   font-size: 16px;
   text-align: center;
 }
 
 .imagem-provisoria--escura {
-  background: var(--marinho-800);
+  background: var(--grafite-800);
   color: var(--branco);
 }
 
@@ -288,7 +313,7 @@ p {
   top: -100px;
   z-index: 100;
   padding: 12px 20px;
-  background: var(--marinho-900);
+  background: var(--grafite-900);
   color: var(--branco);
 }
 .pular-conteudo:focus {
@@ -302,7 +327,7 @@ p {
   top: var(--altura-cabecalho);
   z-index: 40;
   background: var(--branco);
-  border-bottom: 1px solid var(--areia-200);
+  border-bottom: 1px solid var(--neutro-200);
 }
 
 .barra-abas__lista {
@@ -318,7 +343,7 @@ p {
 .barra-abas__aba {
   display: block;
   padding: 10px 20px;
-  border: 1.5px solid var(--areia-200);
+  border: 1.5px solid var(--neutro-200);
   font-size: 16px;
   font-weight: 500;
   line-height: 1.2;
@@ -329,12 +354,12 @@ p {
 }
 
 .barra-abas__aba:hover {
-  border-color: var(--oceano-500);
+  border-color: var(--azul-500);
 }
 
 .barra-abas__aba--ativa {
-  background: var(--marinho-900);
-  border-color: var(--marinho-900);
+  background: var(--grafite-900);
+  border-color: var(--grafite-900);
   color: var(--branco);
 }
 

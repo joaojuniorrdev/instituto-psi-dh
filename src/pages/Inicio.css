@@ -1,45 +1,27 @@
 /* ============================================================
    PÁGINA INICIAL
-   Fotos grandes de pessoas, títulos leves e uma faixa de cor
+   Base clara e neutra, verde escuro como destaque e fotos de
+   pessoas trabalhando (prestação de serviço).
    ============================================================ */
 
 /* ---------- Abertura ---------- */
 .inicio-hero {
-  position: relative;
+  background: var(--branco);
+  padding-block: clamp(48px, 7vw, 96px);
+  border-bottom: 1px solid var(--neutro-200);
+}
+
+.inicio-hero__grade {
   display: grid;
-  align-items: end;
-  min-height: clamp(560px, calc(100vh - var(--altura-cabecalho)), 820px);
-  padding-block: 120px clamp(56px, 8vw, 96px);
-  overflow: hidden;
-  isolation: isolate;
-  background: var(--marinho-900);
+  gap: 48px;
+  align-items: center;
 }
 
-.inicio-hero__foto {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 60%;
-  animation: hero-zoom 14s ease-out both;
-}
-
-/* Véu azul para o texto branco ficar legível sobre a foto */
-.inicio-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(180deg, rgb(3 26 64 / 0.15) 0%, rgb(3 26 64 / 0.35) 45%, rgb(3 26 64 / 0.85) 100%),
-    linear-gradient(90deg, rgb(3 26 64 / 0.55) 0%, rgb(3 26 64 / 0) 70%);
-}
-
-@keyframes hero-zoom {
-  from { transform: scale(1.08); }
-  to { transform: scale(1); }
+@media (min-width: 1000px) {
+  .inicio-hero__grade {
+    grid-template-columns: 1fr 1fr;
+    gap: 72px;
+  }
 }
 
 .inicio-hero__conteudo {
@@ -49,18 +31,18 @@
 }
 
 .inicio-hero h1 {
-  max-width: 820px;
+  max-width: 640px;
   font-weight: 300;
-  font-size: clamp(38px, 5.6vw, 68px);
+  font-size: clamp(36px, 4.6vw, 60px);
   line-height: 1.08;
   letter-spacing: -0.02em;
-  text-shadow: 0 2px 24px rgb(3 26 64 / 0.45);
+  color: var(--grafite-900);
 }
 
 .inicio-hero__apoio {
-  max-width: 600px;
-  font-size: clamp(18px, 1.6vw, 20px);
-  color: rgb(255 255 255 / 0.88);
+  max-width: 560px;
+  font-size: clamp(18px, 1.5vw, 20px);
+  color: var(--texto-suave);
 }
 
 .inicio-hero__acoes {
@@ -83,15 +65,47 @@
 .inicio-hero__publicos li {
   padding: 6px 16px;
   border-radius: 999px;
-  background: rgb(255 255 255 / 0.14);
-  backdrop-filter: blur(6px);
-  border: 1px solid rgb(255 255 255 / 0.25);
+  border: 1px solid var(--neutro-200);
+  background: var(--neutro-100);
+  color: var(--grafite-800);
+}
+
+/* Mosaico: uma foto alta à esquerda e duas empilhadas à direita */
+.inicio-hero__mosaico {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 12px;
+  height: clamp(360px, 42vw, 540px);
+}
+
+/* Bloco verde decorativo atrás do mosaico */
+.inicio-hero__mosaico::before {
+  content: '';
+  position: absolute;
+  inset: 32px -20px -20px 32px;
+  z-index: 0;
+  background: var(--verde-700);
+}
+
+.inicio-hero__foto {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.inicio-hero__foto--alta {
+  grid-row: span 2;
+  object-position: 30% 50%;
 }
 
 /* ---------- Faixa de destaque ---------- */
 .inicio-faixa {
-  background: var(--dourado-400);
-  color: var(--marinho-900);
+  background: var(--verde-700);
+  color: var(--branco);
   padding-block: clamp(48px, 6vw, 80px);
   text-align: center;
 }
@@ -124,63 +138,58 @@
   .inicio__areas { grid-template-columns: repeat(4, 1fr); }
 }
 
-/* ---------- História ---------- */
-.inicio-historia {
+/* ---------- Trajetória em três etapas ---------- */
+.inicio-etapas {
   position: relative;
   display: grid;
-  place-items: center;
-  min-height: clamp(460px, 70vh, 640px);
-  padding-block: 96px;
-  overflow: hidden;
-  isolation: isolate;
-  border-top: 10px solid var(--dourado-400);
-  background: var(--marinho-900);
-  text-align: center;
+  gap: 32px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etapa;
 }
 
-.inicio-historia__foto {
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 55%;
-}
-
-.inicio-historia::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(ellipse at center, rgb(3 26 64 / 0.45) 0%, rgb(3 26 64 / 0.75) 100%);
-}
-
-.inicio-historia__conteudo {
-  display: grid;
-  justify-items: center;
-  gap: 20px;
-}
-
-.inicio-historia h2 {
-  max-width: 760px;
-  font-weight: 300;
-  font-size: clamp(34px, 4.6vw, 56px);
-  line-height: 1.1;
-  text-shadow: 0 2px 24px rgb(3 26 64 / 0.5);
-}
-
-.inicio-historia__apoio {
-  max-width: 600px;
-  color: rgb(255 255 255 / 0.88);
-}
-
-.inicio-historia .botao {
-  margin-top: 12px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .inicio-hero__foto {
-    animation: none;
+@media (min-width: 860px) {
+  .inicio-etapas {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
   }
+
+  /* Linha ligando as etapas */
+  .inicio-etapas::before {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: 28px;
+    right: 28px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--verde-500), rgb(255 255 255 / 0.15));
+  }
+}
+
+.inicio-etapas__item {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+}
+
+.inicio-etapas__numero {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--verde-500);
+  color: var(--branco);
+  font-weight: 600;
+  font-size: 16px;
+}
+
+.inicio-etapas__item p {
+  color: rgb(255 255 255 / 0.75);
+}
+
+.inicio-etapas__botao {
+  margin-top: 48px;
 }

@@ -4,16 +4,16 @@ import TituloPagina from '../components/TituloPagina.jsx'
 import ChamadaContato from '../components/ChamadaContato.jsx'
 import useTituloPagina from '../components/useTituloPagina.js'
 import { CONTATO } from '../config/contato.js'
-import fotoMergulho from '../assets/fotos/mergulho.jpg'
+import { MARCOS, PILARES, COMO_TRABALHAMOS } from '../data/sobre.js'
 import fotoKellyRetrato from '../assets/kelly/kelly-retrato.jpg'
 import fotoKellyPerfil from '../assets/kelly/kelly-perfil.jpg'
 import './Sobre.css'
 
 // Abas da página. O endereço guarda a aba aberta: /sobre?secao=quem-conduz
+// Os textos editáveis (linha do tempo, missão, como trabalhamos) ficam em src/data/sobre.js
 const SECOES = [
-  { id: 'origem', rotulo: 'Origem' },
+  { id: 'trajetoria', rotulo: 'Trajetória' },
   { id: 'quem-conduz', rotulo: 'Quem conduz' },
-  { id: 'nossa-historia', rotulo: 'Nossa história' },
   { id: 'missao-e-valores', rotulo: 'Missão e valores' },
 ]
 
@@ -28,16 +28,15 @@ export default function Sobre() {
         sobretitulo="Sobre o instituto"
         titulo="Cuidado, preparo e propósito"
       >
-        Conheça a origem, a história e as pessoas por trás do Instituto PSI&amp;DH.
+        Conheça a trajetória, quem conduz e o que move o Instituto PSI&amp;DH.
       </TituloPagina>
 
       <BarraAbas abas={SECOES} ativa={ativa} parametro="secao" rotulo="Seções da página Sobre" />
 
       {/* A key faz o conteúdo novo entrar com a animação a cada troca de aba */}
       <div key={ativa} className="painel-aba">
-        {ativa === 'origem' && <Origem />}
+        {ativa === 'trajetoria' && <Trajetoria />}
         {ativa === 'quem-conduz' && <QuemConduz />}
-        {ativa === 'nossa-historia' && <NossaHistoria />}
         {ativa === 'missao-e-valores' && <MissaoValores />}
       </div>
 
@@ -46,44 +45,16 @@ export default function Sobre() {
   )
 }
 
-/* ---------- Origem ---------- */
-function Origem() {
-  return (
-    <section className="secao fundo-oceano escuro" aria-labelledby="origem-titulo">
-      <div className="conteudo duas-colunas">
-        <img
-          className="sobre__foto"
-          src={fotoMergulho}
-          alt="Mergulhador observando um peixe entre corais"
-          width="960"
-          height="720"
-        />
-
-        <div className="pilha">
-          <span className="sobretitulo">Nossa origem</span>
-          <h2 id="origem-titulo">Tudo começou no mergulho</h2>
-          <p className="texto-apoio">
-            Texto da Kelly contando como o mergulho deu origem ao instituto: a relação com a
-            segurança, o cuidado com o outro e o autocontrole debaixo d’água.
-          </p>
-          <blockquote className="sobre__citacao">
-            “Frase marcante da Kelly sobre o mergulho e o cuidado com as pessoas.”
-          </blockquote>
-        </div>
-      </div>
-    </section>
-  )
-}
-
 /* ---------- Quem conduz ---------- */
 // Informações e fotos tiradas da landing page da Kelly (kellyferreirapsicologa.com.br)
+// Em ordem cronológica: primeiros socorros → mergulho → psicologia
 const FORMACAO = [
-  { titulo: 'Psicologia Hospitalar', detalhe: 'Especialização' },
-  { titulo: 'Neuropsicologia', detalhe: 'Especialização' },
-  { titulo: 'Psicopatologia', detalhe: 'Especialização' },
   { titulo: 'Instrutora de Primeiros Socorros', detalhe: 'Cruz Vermelha Brasileira' },
   { titulo: 'Atuação em emergências', detalhe: 'Defesa Civil do Rio de Janeiro' },
   { titulo: 'Instrutora de Mergulho', detalhe: 'PADI' },
+  { titulo: 'Psicologia Hospitalar', detalhe: 'Especialização' },
+  { titulo: 'Neuropsicologia', detalhe: 'Especialização' },
+  { titulo: 'Psicopatologia', detalhe: 'Especialização' },
 ]
 
 function QuemConduz() {
@@ -96,9 +67,9 @@ function QuemConduz() {
             <h2 id="kelly-titulo">Kelly Cristina Bento Ferreira</h2>
             <p className="sobre__registro">Psicóloga · {CONTATO.crp}</p>
             <p className="texto-apoio">
-              Psicóloga com especialização em Neuropsicologia, Psicopatologia e Psicologia
-              Hospitalar. Também é instrutora de primeiros socorros da Cruz Vermelha Brasileira
-              e instrutora de mergulho da PADI.
+              Começou como instrutora de primeiros socorros da Cruz Vermelha Brasileira,
+              tornou-se instrutora de mergulho da PADI e, depois, psicóloga, com especialização
+              em Psicologia Hospitalar, Neuropsicologia e Psicopatologia.
             </p>
             <p className="texto-apoio">
               À frente do Instituto PSI&amp;DH, une a psicologia aos anos de atuação com a
@@ -119,7 +90,7 @@ function QuemConduz() {
         </div>
       </section>
 
-      <section className="secao fundo-areia" aria-labelledby="formacao-titulo">
+      <section className="secao fundo-neutro" aria-labelledby="formacao-titulo">
         <div className="conteudo">
           <div className="cabecalho-secao">
             <span className="sobretitulo">Formação e certificações</span>
@@ -181,52 +152,24 @@ function QuemConduz() {
   )
 }
 
-/* ---------- Nossa história ---------- */
-// Edite os marcos abaixo: "quando" pode ser um ano ou um período.
-const MARCOS = [
-  {
-    quando: 'Ano',
-    titulo: 'O primeiro mergulho',
-    texto: 'Como o mergulho entrou na vida da Kelly e o que ele ensinou sobre cuidado e segurança.',
-  },
-  {
-    quando: 'Ano',
-    titulo: 'Formação em Psicologia',
-    texto: 'A escolha pela psicologia e as primeiras experiências com pessoas e grupos.',
-  },
-  {
-    quando: 'Ano',
-    titulo: 'Primeiros treinamentos de primeiros socorros',
-    texto: 'Os primeiros cursos em escolas e empresas, preparando pessoas para agir em emergências.',
-  },
-  {
-    quando: 'Ano',
-    titulo: 'Nasce o Instituto PSI&DH',
-    texto: 'A união das áreas em um só lugar: psicologia, primeiros socorros, consultoria e mergulho.',
-  },
-  {
-    quando: 'Hoje',
-    titulo: 'Escolas, empresas e pessoas',
-    texto: 'Onde o instituto está agora e os próximos passos que ele quer dar.',
-  },
-]
-
-function NossaHistoria() {
+/* ---------- Trajetória (linha do tempo) ---------- */
+function Trajetoria() {
   const linha = useLinhaDoTempo()
 
   return (
-    <section className="secao fundo-areia" aria-labelledby="historia-titulo">
+    <section className="secao fundo-neutro" aria-labelledby="historia-titulo">
       <div className="conteudo">
         <div className="cabecalho-secao historia__cabecalho">
-          <span className="sobretitulo">Nossa história</span>
-          <h2 id="historia-titulo">Os passos que trouxeram o instituto até aqui</h2>
+          <span className="sobretitulo">Nossa trajetória</span>
+          <h2 id="historia-titulo">Dos primeiros socorros à psicologia</h2>
           <p className="texto-apoio">
-            Uma trajetória construída aos poucos, com cada etapa somando uma nova forma de cuidar.
+            Primeiro a instrução em primeiros socorros, depois o mergulho e, por fim, a
+            psicologia. Cada etapa somou uma nova forma de preparar e cuidar de pessoas.
           </p>
         </div>
 
         <ol className="linha-tempo" ref={linha}>
-          {/* Parte dourada da linha, que cresce conforme a rolagem */}
+          {/* Parte verde da linha, que cresce conforme a rolagem */}
           <span className="linha-tempo__progresso" aria-hidden="true" />
           {MARCOS.map((marco) => (
             <li key={marco.titulo} className="linha-tempo__marco">
@@ -245,31 +188,6 @@ function NossaHistoria() {
 }
 
 /* ---------- Missão e valores ---------- */
-// Rascunho: a Kelly deve revisar missão, visão e valores.
-const PILARES = [
-  {
-    titulo: 'Missão',
-    texto:
-      'Cuidar da saúde emocional e preparar pessoas e organizações para agir com segurança quando mais importa.',
-  },
-  {
-    titulo: 'Visão',
-    texto:
-      'Ser referência em unir psicologia, primeiros socorros e consultoria em escolas e empresas.',
-  },
-  {
-    titulo: 'Propósito',
-    texto: 'Levar para o dia a dia o cuidado com o outro que nasceu debaixo d’água.',
-  },
-]
-
-const VALORES = [
-  { titulo: 'Cuidado', texto: 'Com as pessoas, com as equipes e com cada detalhe do trabalho.' },
-  { titulo: 'Preparo', texto: 'Conhecimento prático para agir com calma e segurança.' },
-  { titulo: 'Ética', texto: 'Sigilo, responsabilidade e respeito em todas as relações.' },
-  { titulo: 'Proximidade', texto: 'Escuta atenta e soluções pensadas para cada realidade.' },
-]
-
 function MissaoValores() {
   return (
     <>
@@ -291,15 +209,15 @@ function MissaoValores() {
         </div>
       </section>
 
-      <section className="secao fundo-areia" aria-labelledby="valores-titulo">
+      <section className="secao fundo-neutro" aria-labelledby="valores-titulo">
         <div className="conteudo">
           <div className="cabecalho-secao">
-            <span className="sobretitulo">Valores</span>
+            <span className="sobretitulo">Valores e princípios</span>
             <h2 id="valores-titulo">Como trabalhamos</h2>
           </div>
 
           <ul className="sobre__valores">
-            {VALORES.map((valor, i) => (
+            {COMO_TRABALHAMOS.map((valor, i) => (
               <li key={valor.titulo} className="sobre__valor">
                 <span className="sobre__valor-numero">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{valor.titulo}</h3>
@@ -314,7 +232,7 @@ function MissaoValores() {
 }
 
 // Linha do tempo animada pela rolagem:
-// - a linha dourada cresce até o meio da tela;
+// - a linha verde cresce até o meio da tela;
 // - os pontos acendem quando a etapa passa pelo meio da tela;
 // - cada etapa fica nítida no centro da tela e se move um pouco mais devagar
 //   que a rolagem (efeito parallax), com o ano em uma "camada" mais ao fundo.

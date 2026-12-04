@@ -32,7 +32,7 @@ export default function Blog() {
         Artigos sobre saúde mental, primeiros socorros, vida nas empresas e mergulho.
       </TituloPagina>
 
-      <section className="secao fundo-areia blog">
+      <section className="secao fundo-neutro blog">
         <div className="conteudo blog__conteudo">
           <div className="blog__filtros" role="group" aria-label="Filtrar por assunto">
             {CATEGORIAS.map((item) => (

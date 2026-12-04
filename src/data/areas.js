@@ -13,7 +13,7 @@ export const AREAS = [
     titulo: 'Psicologia',
     resumo:
       'Atendimento psicológico individual, acolhimento e orientação para pessoas em diferentes fases da vida.',
-    cor: 'oceano',
+    cor: 'verde',
     foto: fotoPsicologia,
   },
   {
@@ -30,7 +30,7 @@ export const AREAS = [
     numero: '03',
     titulo: 'Consultoria Empresarial',
     resumo: 'Saúde mental no trabalho, clima organizacional e desenvolvimento de equipes.',
-    cor: 'oceano',
+    cor: 'grafite',
     foto: fotoConsultoria,
   },
   {
@@ -38,8 +38,8 @@ export const AREAS = [
     numero: '04',
     titulo: 'Mergulho',
     resumo:
-      'A origem do instituto: atividades e formação ligadas ao mergulho e à segurança na água.',
-    cor: 'oceano-claro',
+      'Vivências e formação em mergulho e segurança na água, com instrução certificada PADI.',
+    cor: 'azul',
     foto: fotoMergulho,
   },
 ]

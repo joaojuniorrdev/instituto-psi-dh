@@ -1,5 +1,5 @@
 .titulo-pagina {
-  background: var(--marinho-800);
+  background: var(--grafite-800);
   padding: clamp(56px, 7vw, 80px) 0 clamp(64px, 7vw, 88px);
 }
 

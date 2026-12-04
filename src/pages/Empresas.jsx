@@ -23,7 +23,7 @@ export default function Empresas() {
 
   return (
     <>
-      <section className="secao fundo-marinho escuro">
+      <section className="secao fundo-escuro escuro">
         <div className="conteudo empresas__grade">
           <div className="pilha">
             <span className="sobretitulo">Para escolas e empresas</span>
@@ -48,7 +48,7 @@ export default function Empresas() {
         </div>
       </section>
 
-      <section className="secao fundo-areia" aria-labelledby="etapas-titulo">
+      <section className="secao fundo-neutro" aria-labelledby="etapas-titulo">
         <div className="conteudo">
           <div className="cabecalho-secao">
             <span className="sobretitulo">Como funciona</span>

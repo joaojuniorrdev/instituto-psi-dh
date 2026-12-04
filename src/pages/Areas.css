@@ -9,15 +9,23 @@
   border-color: var(--vermelho-600);
   color: var(--branco);
 }
+
+.barra-abas__aba--mergulho {
+  border-color: var(--azul-500);
+  color: var(--azul-500);
+}
+
+.barra-abas__aba--mergulho.barra-abas__aba--ativa {
+  background: var(--azul-700);
+  border-color: var(--azul-700);
+  color: var(--branco);
+}
+
 /* Na consultoria a imagem fica à esquerda no computador e embaixo no celular */
 @media (max-width: 959px) {
   .areas__invertido > .imagem-provisoria {
     order: 2;
   }
-}
-
-.areas__lista-dourada {
-  --cor-marcador: var(--dourado-400);
 }
 
 .areas__foto {
@@ -38,7 +46,16 @@
 }
 
 .mergulho__fotos {
-  background: var(--oceano-700);
+  background: var(--azul-700);
+}
+
+/* Mergulho: azul como cor da área, com detalhes em azul claro */
+.mergulho .sobretitulo {
+  color: var(--azul-300);
+}
+
+.mergulho__lista {
+  --cor-marcador: var(--azul-300);
 }
 
 .galeria {
@@ -74,7 +91,7 @@
   position: absolute;
   inset: auto 0 0;
   padding: 40px 20px 16px;
-  background: linear-gradient(180deg, rgb(3 26 64 / 0) 0%, rgb(3 26 64 / 0.85) 100%);
+  background: linear-gradient(180deg, rgb(20 22 24 / 0) 0%, rgb(20 22 24 / 0.85) 100%);
   color: var(--branco);
   font-size: 16px;
   font-weight: 600;
@@ -85,7 +102,11 @@
 }
 
 .mergulho__fotos .galeria__item {
-  border-bottom: 4px solid var(--dourado-400);
+  border-bottom: 4px solid var(--azul-300);
+}
+
+.mergulho__fotos .galeria__item figcaption {
+  background: linear-gradient(180deg, rgb(17 55 112 / 0) 0%, rgb(17 55 112 / 0.85) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

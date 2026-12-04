@@ -15,7 +15,7 @@
 
 .blog__filtro {
   padding: 9px 18px;
-  border: 1px solid var(--areia-200);
+  border: 1px solid var(--neutro-200);
   background: var(--branco);
   font: inherit;
   font-size: 16px;
@@ -25,12 +25,12 @@
 }
 
 .blog__filtro:hover {
-  border-color: var(--oceano-500);
+  border-color: var(--azul-500);
 }
 
 .blog__filtro--ativo {
-  background: var(--marinho-900);
-  border-color: var(--marinho-900);
+  background: var(--grafite-900);
+  border-color: var(--grafite-900);
   color: var(--branco);
 }
 
@@ -58,5 +58,5 @@
 
 .blog__instagram a {
   font-weight: 600;
-  color: var(--oceano-500);
+  color: var(--azul-500);
 }

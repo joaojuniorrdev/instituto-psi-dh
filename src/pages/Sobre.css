@@ -1,25 +1,7 @@
 .sobre__registro {
   font-size: 16px;
   font-weight: 600;
-  color: var(--oceano-500);
-}
-
-.sobre__citacao {
-  margin: 0;
-  padding-left: 20px;
-  border-left: 3px solid var(--dourado-400);
-  font-family: var(--fonte-titulo);
-  font-style: italic;
-  font-size: 22px;
-  line-height: 1.4;
-  color: var(--areia-100);
-}
-
-.sobre__foto {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 520 / 460;
-  object-fit: cover;
+  color: var(--azul-500);
 }
 
 /* ---------- Quem conduz ---------- */
@@ -30,13 +12,13 @@
   justify-self: center;
 }
 
-/* Bloco dourado atrás do retrato */
+/* Bloco verde atrás do retrato */
 .sobre__retrato::before {
   content: '';
   position: absolute;
   inset: 24px -24px -24px 24px;
-  background: var(--areia-200);
-  border-top: 6px solid var(--dourado-400);
+  background: var(--neutro-200);
+  border-top: 6px solid var(--verde-500);
 }
 
 .sobre__retrato img {
@@ -65,7 +47,7 @@
   display: grid;
   gap: 4px;
   padding: 24px;
-  border-left: 4px solid var(--oceano-500);
+  border-left: 4px solid var(--azul-500);
   background: var(--branco);
 }
 
@@ -91,7 +73,7 @@
   font-weight: 300;
   font-size: clamp(32px, 4vw, 48px);
   line-height: 1.1;
-  color: var(--marinho-900);
+  color: var(--grafite-900);
 }
 
 .sobre__lema p:not(.sobre__lema-titulo) {
@@ -103,13 +85,13 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--dourado-400);
+  color: var(--verde-500);
 }
 
 /* Faixa que leva à landing page de atendimento */
 .sobre__atendimento {
-  background: var(--marinho-900);
-  border-top: 10px solid var(--dourado-400);
+  background: var(--grafite-900);
+  border-top: 10px solid var(--verde-500);
   padding-block: clamp(64px, 8vw, 96px);
 }
 
@@ -146,7 +128,7 @@
   list-style: none;
 }
 
-/* Linha de fundo (apagada) e parte dourada (acesa) */
+/* Linha de fundo (apagada) e parte verde (acesa) */
 .linha-tempo::before,
 .linha-tempo__progresso {
   content: '';
@@ -158,13 +140,13 @@
 }
 
 .linha-tempo::before {
-  background: var(--areia-200);
+  background: var(--neutro-200);
 }
 
 .linha-tempo__progresso {
   display: block;
-  background: linear-gradient(180deg, var(--dourado-400), #c99a5b);
-  box-shadow: 0 0 12px rgb(217 178 124 / 0.7);
+  background: linear-gradient(180deg, var(--verde-500), var(--verde-600));
+  box-shadow: 0 0 12px rgb(63 138 99 / 0.7);
   transform: scaleY(0);
   transform-origin: top;
 }
@@ -190,7 +172,7 @@
   font-weight: 300;
   font-size: clamp(28px, 4vw, 44px);
   line-height: 1;
-  color: var(--oceano-500);
+  color: var(--azul-500);
   opacity: calc(0.2 + 0.8 * var(--foco, 1));
   transform: translateY(var(--desvio-ano, 0));
   will-change: transform, opacity;
@@ -215,16 +197,16 @@
   z-index: 1;
   width: 20px;
   height: 20px;
-  border: 3px solid var(--areia-200);
+  border: 3px solid var(--neutro-200);
   border-radius: 50%;
-  background: var(--areia-100);
+  background: var(--neutro-100);
   transition: border-color 0.4s, background-color 0.4s, box-shadow 0.4s, transform 0.4s;
 }
 
 .linha-tempo__marco--aceso .linha-tempo__ponto {
-  border-color: var(--dourado-400);
-  background: var(--dourado-400);
-  box-shadow: 0 0 0 6px rgb(217 178 124 / 0.25), 0 0 18px rgb(217 178 124 / 0.8);
+  border-color: var(--verde-500);
+  background: var(--verde-500);
+  box-shadow: 0 0 0 6px rgb(63 138 99 / 0.25), 0 0 18px rgb(63 138 99 / 0.8);
   transform: scale(1.15);
 }
 
@@ -278,8 +260,8 @@
   align-content: start;
   gap: 12px;
   padding: 32px 28px;
-  border-top: 6px solid var(--dourado-400);
-  background: var(--areia-100);
+  border-top: 6px solid var(--verde-500);
+  background: var(--neutro-100);
 }
 
 /* ---------- Valores ---------- */
@@ -311,6 +293,6 @@
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--dourado-400);
+  color: var(--verde-500);
 }
 
